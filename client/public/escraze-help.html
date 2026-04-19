@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escraze Help & Support</title>
+  <style>
+    :root {
+      --navy: #403223;
+      --beige: #f7efe1;
+      --cream: #fffaf1;
+      --surface: #f3ead9;
+      --surface-dark: #e5d7c1;
+      --text: #2b2218;
+      --muted: #6f5d49;
+      --accent: #b99862;
+      --accent-soft: rgba(185, 152, 98, 0.16);
+      --radius: 22px;
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #fffdf9 0%, #f7efe1 50%, #f3ead9 100%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 250, 242, 0.96);
+      border-bottom: 1px solid rgba(96, 71, 49, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .back-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.20);
+      color: #ffffff;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff3e5, #d8b281);
+      color: var(--navy);
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(185, 152, 98, 0.18);
+      color: var(--navy);
+    }
+
+    .nav-links a.active {
+      font-weight: 700;
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .hero {
+      padding: 60px 0 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      margin: 0;
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+    }
+
+    .hero p {
+      max-width: 780px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .search-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      max-width: 760px;
+      margin-top: 16px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(96, 71, 49, 0.18);
+      background: white;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .search-box button {
+      border: none;
+      background: var(--navy);
+      color: white;
+      border-radius: 16px;
+      padding: 0 24px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .search-box button:hover {
+      transform: translateY(-1px);
+      background: #31291f;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .help-card {
+      padding: 28px 22px;
+      background: rgba(255, 250, 242, 0.95);
+      border: 1px solid rgba(96, 71, 49, 0.12);
+      border-radius: 24px;
+      box-shadow: 0 14px 40px rgba(96, 71, 49, 0.08);
+      display: grid;
+      gap: 18px;
+    }
+
+    .help-card .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(185, 152, 98, 0.16);
+      color: var(--navy);
+      font-size: 1.4rem;
+    }
+
+    .help-card .icon img {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .help-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .help-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .section {
+      margin-top: 42px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: 1.75rem;
+      color: var(--navy);
+    }
+
+    .section p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .accordion {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .accordion-item {
+      background: rgba(255, 250, 242, 0.95);
+      border: 1px solid rgba(96, 71, 49, 0.12);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(96, 71, 49, 0.08);
+    }
+
+    .accordion-button {
+      width: 100%;
+      background: transparent;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-button:hover {
+      background: rgba(185, 152, 98, 0.1);
+    }
+
+    .accordion-icon {
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-content {
+      padding: 0 24px 22px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.98rem;
+      display: none;
+    }
+
+    .accordion-item.open .accordion-content {
+      display: block;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .steps {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .step-card {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      background: rgba(255, 250, 242, 0.95);
+      border: 1px solid rgba(96, 71, 49, 0.12);
+      border-radius: 18px;
+      padding: 20px;
+      align-items: start;
+    }
+
+    .step-number {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(185, 152, 98, 0.18);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .step-card h4 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .support-panel {
+      background: rgba(255, 250, 242, 0.98);
+      border: 1px solid rgba(96, 71, 49, 0.14);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: 0 18px 42px rgba(96, 71, 49, 0.08);
+      margin-top: 36px;
+    }
+
+    .support-panel h3 {
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: 1.4rem;
+    }
+
+    .support-panel form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.95rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(96, 71, 49, 0.18);
+      background: white;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .field textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .support-panel button {
+      width: max-content;
+      padding: 14px 26px;
+      background: var(--navy);
+      border: none;
+      color: white;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      font-size: 1rem;
+    }
+
+    .support-panel button:hover {
+      transform: translateY(-1px);
+      background: #31291f;
+    }
+
+    .footer {
+      margin-top: 54px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(96, 71, 49, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: var(--navy);
+    }
+
+    .footer small {
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar,
+      .hero,
+      .cards,
+      .support-panel,
+      .footer {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="/">
+        <span class="back-arrow" aria-hidden="true">←</span>
+        <span class="brand-mark">E</span>
+        <span>Escraze</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="escraze-help.html" class="nav-link">Help & Support</a>
+        <a href="escraze-trust.html" class="nav-link">Trust & Safety</a>
+        <a href="terms-of-service.html" class="nav-link">Terms of Service</a>
+        <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <p style="text-transform: uppercase; letter-spacing: 0.25em; color: var(--accent); font-weight: 700; margin: 0;">Help & Support</p>
+      <h1>Lock it. Prove it. Escraze it.</h1>
+      <p>Find fast answers for Escraze workflows, secure escrow, delivery validation, and dispute support.</p>
+      <div class="search-box">
+        <input type="search" placeholder="Search for help..." aria-label="Search for help" />
+        <button type="button">Search</button>
+      </div>
+    </section>
+
+    <section class="cards">
+      <article class="help-card">
+        <div class="icon"><img src="/img/check.png" alt="Getting Started icon" /></div>
+        <h3>Getting Started</h3>
+        <p>Learn how to create accounts, activate projects, and start secure contracts for every job.</p>
+      </article>
+      <article class="help-card">
+        <div class="icon"><img src="/img/coin.png" alt="Escrow payments icon" /></div>
+        <h3>Escrow & Payments</h3>
+        <p>Understand deposit flow, payment release, Razorpay/UPI handling, and charge protection.</p>
+      </article>
+      <article class="help-card">
+        <div class="icon"><img src="/img/message.png" alt="Disputes icon" /></div>
+        <h3>Disputes</h3>
+        <p>See how Escraze resolves disagreements with proof, review, and evidence-based summary.</p>
+      </article>
+      <article class="help-card">
+        <div class="icon"><img src="/img/greencheck.png" alt="Account security icon" /></div>
+        <h3>Account & Security</h3>
+        <p>Keep your profile secure, protect chats, and manage your privacy settings safely.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <button class="accordion-button" type="button"><span>How do I create a contract on Escraze?</span><span class="accordion-icon">▾</span></button>
+          <div class="accordion-content">Start by posting a project, specifying scope, and inviting the freelancer. Confirm terms before funding escrow.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-button" type="button"><span>When does the freelancer receive payment?</span><span class="accordion-icon">▾</span></button>
+          <div class="accordion-content">Funds are released once the client approves the work or the Ghost Shield auto-release timer completes after the review period.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-button" type="button"><span>What is Ghost Shield Auto-Release?</span><span class="accordion-icon">▾</span></button>
+          <div class="accordion-content">Ghost Shield automatically releases payment if a client has not responded within 5 days after valid delivery, preventing project stalls.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-button" type="button"><span>How does SHA-256 proof of delivery work?</span><span class="accordion-icon">▾</span></button>
+          <div class="accordion-content">Every submitted file is hashed using SHA-256. That proof confirms the work existed at submission time without exposing the full file contents.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-button" type="button"><span>What is the Client Trust Score?</span><span class="accordion-icon">▾</span></button>
+          <div class="accordion-content">The Trust Score labels clients as Trusted, Caution, or New Client based on history, payment reliability, and platform behavior.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-button" type="button"><span>Can I share my phone number in chat?</span><span class="accordion-icon">▾</span></button>
+          <div class="accordion-content">We recommend keeping communication on-platform. Avoid sharing phone numbers or personal data to stay protected under Escraze policy.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-button" type="button"><span>How do I raise a dispute?</span><span class="accordion-icon">▾</span></button>
+          <div class="accordion-content">Open the project, select the dispute option, describe the issue, and upload evidence. Our team will review payment flow and proof details.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-button" type="button"><span>Is there any platform fee?</span><span class="accordion-icon">▾</span></button>
+          <div class="accordion-content">Escraze fees are disclosed at checkout. Some projects may qualify for special fee terms, but all charges are visible before finalizing payment.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-button" type="button"><span>What happens if the client doesn't respond in 5 days?</span><span class="accordion-icon">▾</span></button>
+          <div class="accordion-content">If the client does not respond after valid delivery, Ghost Shield may auto-release funds to the freelancer to prevent ghosting.</div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-button" type="button"><span>How is my file protected before payment?</span><span class="accordion-icon">▾</span></button>
+          <div class="accordion-content">Files are protected via SHA-256 proof and encrypted storage. Pre-release previews are watermark-locked to protect your work until payment is secured.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Step-by-step Guide</h2>
+      <div class="steps">
+        <div class="step-card"><div class="step-number">1</div><div><h4>Contract</h4><p>Agree on scope, quote, and escrow terms before work begins.</p></div></div>
+        <div class="step-card"><div class="step-number">2</div><div><h4>Deposit</h4><p>Client deposits funds into Escraze escrow to secure the project.</p></div></div>
+        <div class="step-card"><div class="step-number">3</div><div><h4>Upload Proof</h4><p>Freelancer submits deliverables and SHA-256 proof for verification.</p></div></div>
+        <div class="step-card"><div class="step-number">4</div><div><h4>Verification</h4><p>Client reviews files and proof, requesting changes if necessary.</p></div></div>
+        <div class="step-card"><div class="step-number">5</div><div><h4>Review</h4><p>Both parties confirm final acceptance before releasing payment.</p></div></div>
+        <div class="step-card"><div class="step-number">6</div><div><h4>Payment Released</h4><p>Escrow funds are released once the workflow is complete or Ghost Shield triggers.</p></div></div>
+      </div>
+    </section>
+
+    <section class="support-panel">
+      <h3>Contact Support</h3>
+      <form id="helpForm">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" required /></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" required /></div>
+        <div class="field"><label for="issueType">Issue Type</label><select id="issueType" name="issueType" required><option value="">Select type</option><option value="contract">Contract</option><option value="payment">Payment</option><option value="dispute">Dispute</option><option value="account">Account</option><option value="other">Other</option></select></div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Describe your issue" required></textarea></div>
+        <button type="submit">Submit request</button>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <div>&copy; 2026 Escraze. All rights reserved.</div>
+      <div><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-of-service.html">Terms of Service</a> · <a href="escraze-trust.html">Trust & Safety</a></div>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('.accordion-button').forEach((button) => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.accordion-item');
+        item.classList.toggle('open');
+      });
+    });
+
+    document.getElementById('helpForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const issueType = document.getElementById('issueType').value;
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !issueType || !message) {
+        alert('Please fill all fields before submitting.');
+        return;
+      }
+
+      alert('Support request submitted. Our team will reach out shortly.');
+      this.reset();
+    });
+
+    const currentPage = window.location.pathname.split('/').pop();
+    document.querySelectorAll('.nav-links a.nav-link').forEach((link) => {
+      if (link.getAttribute('href') === currentPage || (currentPage === '' && link.getAttribute('href') === '/')) {
+        link.classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>
+

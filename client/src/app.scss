@@ -1,0 +1,16 @@
+html,
+body {
+  scroll-behavior: smooth;
+  color: #1a1a1a;
+  font-size: 1.05rem;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  .link {
+    text-decoration: none;
+    color: inherit;
+  }
+}

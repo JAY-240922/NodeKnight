@@ -1,0 +1,124 @@
+.footer {
+  display: flex;
+  justify-content: center;
+  color: #666;
+  margin: 50px 0px;
+
+  img {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Smooth scroll link styling */
+  a {
+    scroll-behavior: smooth;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .container {
+    width: 1400px;
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+
+      .item {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        h2 {
+          font-size: 16px;
+          color: #555;
+        }
+
+        span {
+          font-weight: 300;
+        }
+      }
+    }
+
+    hr {
+      margin: 50px 0px;
+      height: 0;
+      border: 1px solid #ebe9e9;
+    }
+
+    .bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .left {
+        width: max-content;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        span {
+          font-size: 13px;
+          white-space: nowrap;
+        }
+      }
+
+      .right {
+        width: max-content;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+
+        .social {
+          display: flex;
+          gap: 20px;
+          align-items: center;
+
+          .social-icon {
+            width: 32px;
+            height: 32px;
+            padding: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, filter 0.3s ease;
+            cursor: pointer;
+            will-change: transform, box-shadow, filter;
+          }
+
+          .social-icon:hover {
+            transform: translateY(-2px) scale(1.12);
+            background: rgba(59, 130, 246, 0.18);
+            box-shadow: 0 18px 32px rgba(59, 130, 246, 0.18), inset 0 0 0 1px rgba(59, 130, 246, 0.22);
+            filter: saturate(1.2) brightness(1.1);
+          }
+
+          .twitter:hover {
+            background: radial-gradient(circle at 30% 30%, rgba(29, 155, 240, 0.26), transparent 55%);
+          }
+
+          .facebook:hover {
+            background: radial-gradient(circle at 30% 30%, rgba(59, 89, 152, 0.26), transparent 55%);
+          }
+
+          .linkedin:hover {
+            background: radial-gradient(circle at 30% 30%, rgba(10, 102, 194, 0.22), transparent 55%);
+          }
+
+          .pinterest:hover {
+            background: radial-gradient(circle at 30% 30%, rgba(224, 60, 49, 0.22), transparent 55%);
+          }
+
+          .instagram:hover {
+            background: radial-gradient(circle at 30% 30%, rgba(187, 27, 140, 0.24), rgba(249, 88, 155, 0.08));
+          }
+        }
+
+        .link {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+      }
+    }
+  }
+}

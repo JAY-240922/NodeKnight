@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escraze Terms of Service</title>
+  <style>
+    :root {
+      --navy: #403223;
+      --blue: #b99862;
+      --bg: #fdf7ee;
+      --surface: #fffaf1;
+      --surface-alt: #f3ead9;
+      --text: #2b2218;
+      --muted: #6f5d49;
+      --accent: #d9b583;
+      --warning: #d48f4a;
+      --danger: #c55c3e;
+      --success: #8c7f68;
+      --radius: 18px;
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #fffdf9 0%, #f6ede0 48%, #f2eadc 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 253, 249, 0.95);
+      border-bottom: 1px solid rgba(96, 71, 49, 0.12);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--navy);
+    }
+
+    .back-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.20);
+      color: #ffffff;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff8f0, #d4b287);
+      box-shadow: 0 16px 42px rgba(164, 122, 69, 0.18);
+      color: var(--navy);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--navy);
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(212, 178, 135, 0.18);
+      color: var(--navy);
+    }
+
+    .hero {
+      padding: 56px 0 36px 18px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin: 0;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 178, 135, 0.14);
+      border: 1px solid rgba(212, 178, 135, 0.22);
+      padding: 12px 16px;
+      border-radius: 14px;
+    }
+
+    .panel {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .toc {
+      background: rgba(255, 250, 242, 0.95);
+      border: 1px solid rgba(164, 122, 69, 0.16);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: sticky;
+      top: 96px;
+      align-self: start;
+    }
+
+    .toc h2 {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .toc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .toc a {
+      display: block;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 12px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .toc a:hover,
+    .toc a:focus-visible {
+      background: rgba(212, 178, 135, 0.18);
+      color: var(--navy);
+    }
+
+    .content {
+      display: grid;
+      gap: 24px;
+    }
+
+    section {
+      background: rgba(255, 250, 242, 0.95);
+      border: 1px solid rgba(164, 122, 69, 0.14);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: 0 18px 62px rgba(72, 48, 28, 0.12);
+    }
+
+    section h2 {
+      margin-top: 0;
+      font-size: 1.55rem;
+      color: var(--navy);
+    }
+
+    section p,
+    section li {
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .section-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .section-grid ul {
+      padding-left: 1.3rem;
+      margin: 0;
+    }
+
+    .section-grid li {
+      margin-bottom: 0.85rem;
+    }
+
+    .note,
+    .warning,
+    .state-machine {
+      border-radius: 20px;
+      padding: 22px;
+      display: block;
+    }
+
+    .note {
+      background: rgba(212, 178, 135, 0.14);
+      border: 1px solid rgba(212, 178, 135, 0.24);
+      color: var(--navy);
+    }
+
+    .warning {
+      background: rgba(197, 92, 62, 0.14);
+      border: 1px solid rgba(197, 92, 62, 0.22);
+      color: var(--navy);
+    }
+
+    .state-machine {
+      background: rgba(212, 178, 135, 0.1);
+      border: 1px solid rgba(212, 178, 135, 0.22);
+      color: var(--navy);
+    }
+
+    .state-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .state-step {
+      padding: 18px 16px;
+      background: rgba(255, 250, 242, 0.95);
+      border-radius: 16px;
+      border: 1px solid rgba(164, 122, 69, 0.16);
+      text-align: center;
+      min-height: 96px;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .state-step strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .state-step span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .label-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .label-pill.trusted {
+      background: rgba(110, 231, 183, 0.18);
+      color: #d7ffef;
+    }
+
+    .label-pill.caution {
+      background: rgba(255, 180, 87, 0.18);
+      color: #fff2da;
+    }
+
+    .label-pill.new-client {
+      background: rgba(77, 184, 255, 0.18);
+      color: #e6f7ff;
+    }
+
+    .footer {
+      margin-top: 46px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(164, 122, 69, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 22px;
+      color: var(--muted);
+    }
+
+    .footer .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .footer a {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer a:hover {
+      color: #fff;
+    }
+
+    .footer small {
+      display: block;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .panel {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        position: static;
+        top: auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar,
+      .hero {
+        gap: 18px;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      section {
+        padding: 24px;
+      }
+
+      .hero .hero-meta span {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .toc ul {
+        gap: 8px;
+      }
+
+      .state-flow {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="page-shell">
+      <div class="topbar">
+        <a class="brand" href="/">
+          <span class="back-arrow" aria-hidden="true">←</span>
+          <span class="brand-mark">E</span>
+          <span>Escraze</span>
+        </a>
+        <nav class="nav-links" aria-label="Page navigation">
+          <a href="#acceptance">Acceptance</a>
+          <a href="#escrow">Escrow Terms</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell" id="top">
+    <section class="hero">
+      <div>
+        <p style="text-transform: uppercase; letter-spacing: 0.25em; color: var(--accent); margin-bottom: 16px; font-weight:600;">Terms of Service</p>
+        <h1>Lock it. Prove it. Escraze it.</h1>
+        <p>These Terms govern use of Escraze, a freelance escrow and verification platform powered by trust-first payment flow, proof-based deliverables, and automated release protection.</p>
+        <div class="hero-meta">
+          <span>Dark Navy + Light Blue branding</span>
+          <span>Sticky anchor navigation</span>
+          <span>Responsive, modern legal page</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="panel">
+      <aside class="toc" aria-label="Table of contents">
+        <h2>Quick Links</h2>
+        <ul>
+          <li><a href="#acceptance">Acceptance of Terms</a></li>
+          <li><a href="#overview">Platform Overview</a></li>
+          <li><a href="#accounts">User Accounts & Registration</a></li>
+          <li><a href="#escrow">Escrow & Payment Terms</a></li>
+          <li><a href="#deliverables">Deliverables & SHA-256 Verification</a></li>
+          <li><a href="#ghost-shield">Ghost Shield Auto-Release Policy</a></li>
+          <li><a href="#dispute">Dispute Resolution</a></li>
+          <li><a href="#trust-score">Client Trust Score</a></li>
+          <li><a href="#prohibited">Prohibited Conduct</a></li>
+          <li><a href="#privacy">Privacy & Data Policy</a></li>
+          <li><a href="#liability">Limitation of Liability</a></li>
+          <li><a href="#termination">Termination</a></li>
+          <li><a href="#contact">Contact Information</a></li>
+        </ul>
+      </aside>
+
+      <article class="content">
+        <section id="acceptance">
+          <div class="section-grid">
+            <h2>Acceptance of Terms</h2>
+            <p>By accessing or using Escraze, you agree to be bound by these Terms. If you do not agree, do not use the platform. These Terms apply to clients, freelancers, and any third parties interacting with the service.</p>
+          </div>
+        </section>
+
+        <section id="overview">
+          <div class="section-grid">
+            <h2>Platform Overview</h2>
+            <p>Escraze is a freelance escrow platform that secures payment, validates digital deliverables, and enables transparent dispute handling. The platform is designed for modern freelancing workflows and enforces trust through escrow, verification, and automated release guardrails.</p>
+            <div class="note">
+              <strong>Note:</strong> Escraze is not an employment agency. It is a neutral platform for managing payments and deliverables between clients and freelancers.</div>
+          </div>
+        </section>
+
+        <section id="accounts">
+          <div class="section-grid">
+            <h2>User Accounts & Registration</h2>
+            <p>Users must register with accurate and current information. Each account is unique and non-transferable. You are responsible for maintaining the confidentiality of login credentials and for all activity that occurs under your account.</p>
+            <ul>
+              <li>Provide valid identity and contact information.</li>
+              <li>Keep passwords secure and update them regularly.</li>
+              <li>Report unauthorized access immediately.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="escrow">
+          <div class="section-grid">
+            <h2>Escrow & Payment Terms</h2>
+            <p>Escraze holds funds securely in escrow until the work is approved. The payment lifecycle follows a defined state machine to protect both clients and freelancers.</p>
+            <div class="state-machine">
+              <strong>State Machine</strong>
+              <div class="state-flow">
+                <div class="state-step"><strong>DEPOSITED</strong><span>Client funds are securely held in escrow.</span></div>
+                <div class="state-step"><strong>SUBMITTED</strong><span>Freelancer delivers work and submits proof.</span></div>
+                <div class="state-step"><strong>DISPUTED</strong><span>Either party triggers dispute resolution.</span></div>
+                <div class="state-step"><strong>RESOLVED</strong><span>Outcome reached through review or mediation.</span></div>
+                <div class="state-step"><strong>RELEASED</strong><span>Funds are released to the freelancer.</span></div>
+              </div>
+            </div>
+            <p>The escrow deposit is required before work begins. Payment is only released after approval or final resolution.</p>
+          </div>
+        </section>
+
+        <section id="deliverables">
+          <div class="section-grid">
+            <h2>Deliverables & SHA-256 Verification</h2>
+            <p>Escraze relies on cryptographic verification to protect deliverables. Submissions include a SHA-256 proof hash that proves the existence of the work at the submission time.</p>
+            <ul>
+              <li>Clients can compare hashes to confirm file integrity.</li>
+              <li>Uploaded proofs are time-stamped and recorded.</li>
+              <li>Freelancers retain ownership of deliverables unless otherwise agreed.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="ghost-shield">
+          <div class="section-grid">
+            <h2>Ghost Shield Auto-Release Policy</h2>
+            <p>To prevent funds from stagnating indefinitely, Escraze implements Ghost Shield. If a client does not respond within 5 days after work submission, the system may auto-release funds on behalf of the freelancer.</p>
+            <div class="warning">
+              <strong>Warning:</strong> A 5-day auto-release timer begins once valid work is submitted. Clients should review or dispute before the timer expires to avoid automatic payment release.</div>
+          </div>
+        </section>
+
+        <section id="dispute">
+          <div class="section-grid">
+            <h2>Dispute Resolution</h2>
+            <p>Disputes are handled through a structured review process. Both parties can provide evidence, describe outcomes, and request arbitration when disagreements arise.</p>
+            <ul>
+              <li>Escraze will evaluate submission proofs, communication history, and contractual terms.</li>
+              <li>Resolution decisions are final for the platform and may include partial payment adjustments.</li>
+              <li>Users should preserve records, messages, and file proofs during disputes.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="trust-score">
+          <div class="section-grid">
+            <h2>Client Trust Score</h2>
+            <p>Escraze uses trust labels to surface client reliability. These labels help freelancers understand risk before accepting a project.</p>
+            <div class="state-flow">
+              <div class="state-step"><strong>Trusted</strong><span>High reliability, consistent payment history.</span></div>
+              <div class="state-step"><strong>Caution</strong><span>Moderate risk, may require extra verification.</span></div>
+              <div class="state-step"><strong>New Client</strong><span>First-time or low-history client.</span></div>
+            </div>
+            <p>Trust scores are guidelines and do not replace contractual diligence.</p>
+          </div>
+        </section>
+
+        <section id="prohibited">
+          <div class="section-grid">
+            <h2>Prohibited Conduct</h2>
+            <p>Users agree not to use Escraze for illegal or unethical activities. Violations may result in account suspension or permanent removal.</p>
+            <ul>
+              <li>No fraudulent listings, payment manipulation, or false delivery claims.</li>
+              <li>No abusive communication, harassment, or hate speech.</li>
+              <li>No bypassing platform fees or using third-party agreements to circumvent Escraze protections.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="privacy">
+          <div class="section-grid">
+            <h2>Privacy & Data Policy</h2>
+            <p>Your privacy is a priority. Escraze collects necessary data to support account security and transaction processing while protecting user confidentiality.</p>
+            <div class="note">
+              <strong>Important:</strong> Escraze does not train AI models on user data. Sensitive information and deliverables remain private and are used only to deliver platform services.</div>
+            <ul>
+              <li>Personal data is used for verification, support, and fraud prevention.</li>
+              <li>Transaction data is retained according to applicable law and service needs.</li>
+              <li>Escraze will not sell personal data to third parties.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="liability">
+          <div class="section-grid">
+            <h2>Limitation of Liability</h2>
+            <p>Escraze is a facilitator of escrow and verification tools. The platform is not responsible for project success or external disputes beyond the scope of payment and delivery validation.</p>
+            <p>To the maximum extent permitted by law, Escraze's liability is limited to the amount paid for the transaction at issue.</p>
+          </div>
+        </section>
+
+        <section id="termination">
+          <div class="section-grid">
+            <h2>Termination</h2>
+            <p>Escraze reserves the right to suspend or terminate accounts for violations of these Terms. Termination may occur immediately if serious misconduct is detected.</p>
+            <ul>
+              <li>Terminated users may lose access to funds or project history.</li>
+              <li>Any outstanding obligations remain enforceable after termination.</li>
+              <li>Escraze may retain account records for legal and regulatory purposes.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="contact">
+          <div class="section-grid">
+            <h2>Contact Information</h2>
+            <p>For questions about these Terms or support inquiries, contact the Escraze team at:</p>
+            <ul>
+              <li>Email: <a href="mailto:support@escraze.com">support@escraze.com</a></li>
+              <li>Website: <a href="https://www.escraze.com">www.escraze.com</a></li>
+              <li>Address: Node Knights, Platform Legal Team</li>
+            </ul>
+            <div class="note">This document is effective immediately and may be updated periodically. Users should review Terms regularly for changes.</div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div>
+            <strong>Escraze</strong> &mdash; Freelance escrow by Node Knights
+          </div>
+          <div class="links">
+            <a href="#top">Back to top</a>
+            <a href="#overview">Platform Overview</a>
+            <a href="#escrow">Escrow Terms</a>
+            <a href="#privacy">Privacy Policy</a>
+          </div>
+          <small>&copy; 2026 Escraze. All rights reserved.</small>
+        </footer>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

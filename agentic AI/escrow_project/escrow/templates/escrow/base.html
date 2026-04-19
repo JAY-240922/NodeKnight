@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escrow Agent Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    
+    <nav class="glass sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="{% url 'dashboard' %}" class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
+                        Agentic Escrow
+                    </a>
+                </div>
+                
+                {% if current_user %}
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-300">Logged in as: <span class="font-bold text-white">{{ current_user.username }}</span></span>
+                    
+                    <form action="{% url 'switch_user' %}" method="POST" class="flex items-center">
+                        {% csrf_token %}
+                        <select name="user_id" class="bg-slate-800 text-white text-sm rounded border border-slate-700 p-1 mr-2" onchange="this.form.submit()">
+                            <option value="">Switch User...</option>
+                            {% for u in all_users %}
+                                <option value="{{ u.id }}">{{ u.username }}</option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {% if messages %}
+            <div class="mb-6 space-y-2">
+                {% for message in messages %}
+                    <div class="p-4 rounded-md {% if message.tags == 'error' %}bg-red-500/20 border border-red-500 text-red-200{% elif message.tags == 'success' %}bg-emerald-500/20 border border-emerald-500 text-emerald-200{% else %}bg-blue-500/20 border border-blue-500 text-blue-200{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>

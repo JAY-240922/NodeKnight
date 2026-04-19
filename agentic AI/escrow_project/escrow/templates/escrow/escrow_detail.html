@@ -1,0 +1,179 @@
+{% extends 'escrow/base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="glass rounded-2xl overflow-hidden shadow-2xl">
+        <!-- Header -->
+        <div class="bg-slate-800/80 p-8 border-b border-slate-700">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h1 class="text-3xl font-bold text-white mb-2">{{ escrow.contract.title }}</h1>
+                    <p class="text-gray-400">Created: {{ escrow.created_at|date:"M d, Y" }}</p>
+                </div>
+                <div class="text-right">
+                    <span class="inline-block px-4 py-2 font-bold uppercase rounded-full tracking-wider
+                        {% if escrow.state == 'deposited' %}bg-blue-500/20 text-blue-300 border border-blue-500/50
+                        {% elif escrow.state == 'submitted' %}bg-yellow-500/20 text-yellow-300 border border-yellow-500/50
+                        {% elif escrow.state == 'disputed' %}bg-red-500/20 text-red-300 border border-red-500/50
+                        {% elif escrow.state == 'resolved' %}bg-purple-500/20 text-purple-300 border border-purple-500/50
+                        {% else %}bg-emerald-500/20 text-emerald-300 border border-emerald-500/50{% endif %}">
+                        STATE: {{ escrow.state }}
+                    </span>
+                    <p class="mt-4 text-2xl font-mono text-emerald-400 font-bold">${{ escrow.contract.amount }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="p-8 space-y-8">
+            
+            <!-- Details Grid -->
+            <div class="grid grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-sm text-gray-500 uppercase font-bold tracking-wider mb-1">Client</h3>
+                    <p class="text-lg text-white">{{ escrow.contract.client.username }} {% if is_client %}<span class="text-blue-400 text-sm">(You)</span>{% endif %}</p>
+                </div>
+                <div>
+                    <h3 class="text-sm text-gray-500 uppercase font-bold tracking-wider mb-1">Freelancer</h3>
+                    <p class="text-lg text-white">{{ escrow.contract.freelancer.username }} {% if is_freelancer %}<span class="text-emerald-400 text-sm">(You)</span>{% endif %}</p>
+                </div>
+                <div class="col-span-2">
+                    <h3 class="text-sm text-gray-500 uppercase font-bold tracking-wider mb-2">Contract Deliverables</h3>
+                    <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/50 text-gray-300">
+                        {{ escrow.contract.deliverables_description|linebreaks }}
+                    </div>
+                </div>
+                
+                {% if escrow.deliverable_hash %}
+                <div class="col-span-2">
+                    <h3 class="text-sm text-gray-500 uppercase font-bold tracking-wider mb-2">Cryptographic Proof of Work (Hash)</h3>
+                    <div class="bg-slate-900/80 p-4 rounded-lg border border-slate-700 font-mono text-sm break-all text-blue-300">
+                        {{ escrow.deliverable_hash }}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <hr class="border-slate-700">
+
+            <!-- Actions based on State -->
+            <div class="bg-slate-800/30 p-6 rounded-xl border border-slate-700">
+                <h3 class="text-xl font-bold mb-4 text-white">Action Required</h3>
+                
+                {% if escrow.state == 'deposited' %}
+                    {% if is_freelancer %}
+                        <form action="{% url 'escrow_action' escrow.id %}" method="POST" class="space-y-4">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="submit">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Upload Deliverable Hash (Proof of Work)</label>
+                                <input type="text" name="deliverable_hash" placeholder="e.g. 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8" required
+                                    class="w-full bg-slate-900 border border-slate-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-blue-500 font-mono text-sm">
+                            </div>
+                            <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-6 rounded-lg transition duration-200">
+                                Submit Deliverable
+                            </button>
+                        </form>
+                    {% else %}
+                        <p class="text-gray-400">Waiting for Freelancer to submit the deliverable hash.</p>
+                    {% endif %}
+                
+                {% elif escrow.state == 'submitted' %}
+                    {% if is_client %}
+                        <div class="flex space-x-4">
+                            <form action="{% url 'escrow_action' escrow.id %}" method="POST">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="approve">
+                                <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-6 rounded-lg transition duration-200">
+                                    Approve & Release Funds
+                                </button>
+                            </form>
+                            
+                            <button onclick="document.getElementById('dispute-form').classList.toggle('hidden')" 
+                                    class="bg-red-500/20 hover:bg-red-500/40 text-red-400 border border-red-500/50 font-bold py-2 px-6 rounded-lg transition duration-200">
+                                Raise Dispute
+                            </button>
+                        </div>
+                        
+                        <!-- Client Dispute Form (Hidden by default) -->
+                        <form id="dispute-form" action="{% url 'escrow_action' escrow.id %}" method="POST" class="hidden mt-6 space-y-4 border-t border-slate-700 pt-6">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="dispute">
+                            <div>
+                                <label class="block text-sm text-red-400 mb-2">Provide Evidence for Dispute</label>
+                                <textarea name="evidence" rows="4" required placeholder="Explain why the deliverable does not match the contract..."
+                                    class="w-full bg-slate-900 border border-red-900 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"></textarea>
+                            </div>
+                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg transition duration-200">
+                                Submit Dispute
+                            </button>
+                        </form>
+                    {% else %}
+                        <p class="text-gray-400">Waiting for Client to approve or dispute the deliverable.</p>
+                    {% endif %}
+
+                {% elif escrow.state == 'disputed' %}
+                    <div class="space-y-6">
+                        <div class="p-4 bg-red-900/30 border border-red-500/30 rounded-lg">
+                            <h4 class="text-red-400 font-bold mb-2">Dispute Active</h4>
+                            <p class="text-gray-300 text-sm">The AI Dispute Resolution Agent requires evidence from both parties to make a decision.</p>
+                        </div>
+                        
+                        <!-- Dispute Status -->
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="p-3 bg-slate-900/50 rounded border {% if dispute.client_evidence %}border-emerald-500/50 text-emerald-400{% else %}border-slate-700 text-gray-500{% endif %}">
+                                Client Evidence: {% if dispute.client_evidence %}Submitted{% else %}Pending{% endif %}
+                            </div>
+                            <div class="p-3 bg-slate-900/50 rounded border {% if dispute.freelancer_evidence %}border-emerald-500/50 text-emerald-400{% else %}border-slate-700 text-gray-500{% endif %}">
+                                Freelancer Evidence: {% if dispute.freelancer_evidence %}Submitted{% else %}Pending{% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Form for the party who hasn't submitted yet -->
+                        {% if is_client and not dispute.client_evidence or is_freelancer and not dispute.freelancer_evidence %}
+                        <form action="{% url 'escrow_action' escrow.id %}" method="POST" class="space-y-4">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="dispute">
+                            <div>
+                                <label class="block text-sm text-yellow-400 mb-2">Submit Your Evidence</label>
+                                <textarea name="evidence" rows="4" required placeholder="Explain your side of the dispute..."
+                                    class="w-full bg-slate-900 border border-yellow-900 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-yellow-500"></textarea>
+                            </div>
+                            <button type="submit" class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-6 rounded-lg transition duration-200">
+                                Submit Evidence
+                            </button>
+                        </form>
+                        {% else %}
+                            {% if dispute.ai_status == 'escalated' %}
+                                <div class="mt-4 p-4 bg-yellow-900/40 border border-yellow-500/50 rounded-lg">
+                                    <h5 class="font-bold text-yellow-400 mb-2">Escalated to Human Support</h5>
+                                    <p class="text-gray-300 text-sm">The AI Agent reviewed the evidence but could not confidently determine a winner. (Confidence Score: {{ dispute.ai_confidence_score }}). This case has been escalated for manual review.</p>
+                                    <p class="text-gray-400 text-xs mt-2 font-mono">AI Reasoning: {{ dispute.ai_reasoning }}</p>
+                                </div>
+                            {% else %}
+                                <p class="text-emerald-400 font-bold">You have submitted your evidence. Processing...</p>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+
+                {% elif escrow.state == 'resolved' or escrow.state == 'released' %}
+                    <div class="p-6 bg-emerald-900/20 border border-emerald-500/30 rounded-xl">
+                        <h4 class="text-emerald-400 font-bold text-xl mb-2">Contract Closed</h4>
+                        <p class="text-gray-300">The funds have been distributed according to the final resolution.</p>
+                        
+                        {% if dispute %}
+                        <div class="mt-6 pt-6 border-t border-emerald-800/50">
+                            <h5 class="font-bold text-white mb-2">AI Resolution Report</h5>
+                            <p class="text-sm text-gray-400"><span class="font-bold">Decision:</span> {{ dispute.ai_status }}</p>
+                            <p class="text-sm text-gray-400"><span class="font-bold">Confidence:</span> {{ dispute.ai_confidence_score }}</p>
+                            <p class="text-sm text-gray-400 mt-2"><span class="font-bold">Reasoning:</span> {{ dispute.ai_reasoning }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

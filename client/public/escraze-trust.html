@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escraze Trust & Safety</title>
+  <style>
+    :root {
+      --navy: #403223;
+      --beige: #f7efe1;
+      --cream: #fffaf1;
+      --surface: #f3ead9;
+      --surface-dark: #e5d7c1;
+      --text: #2b2218;
+      --muted: #6f5d49;
+      --accent: #b99862;
+      --accent-soft: rgba(185, 152, 98, 0.16);
+      --radius: 22px;
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #fffdf9 0%, #f7efe1 50%, #f3ead9 100%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 250, 242, 0.96);
+      border-bottom: 1px solid rgba(96, 71, 49, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .back-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.20);
+      color: #ffffff;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff3e5, #d8b281);
+      color: var(--navy);
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(185, 152, 98, 0.18);
+      color: var(--navy);
+    }
+
+    .nav-links a.active {
+      font-weight: 700;
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .hero {
+      padding: 60px 0 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      margin: 0;
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+    }
+
+    .hero p {
+      max-width: 780px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(185, 152, 98, 0.14);
+      border: 1px solid rgba(185, 152, 98, 0.22);
+      padding: 12px 16px;
+      border-radius: 14px;
+    }
+
+    .section {
+      margin-top: 42px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: 1.75rem;
+      color: var(--navy);
+    }
+
+    .section p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .trust-grid,
+    .protect-grid,
+    .score-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .trust-card,
+    .protect-card,
+    .stat-card,
+    .score-card,
+    .report-panel {
+      background: rgba(255, 250, 242, 0.95);
+      border: 1px solid rgba(96, 71, 49, 0.12);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 14px 36px rgba(96, 71, 49, 0.08);
+    }
+
+    .trust-card {
+      display: grid;
+      gap: 16px;
+    }
+
+    .trust-card .icon,
+    .protect-card .icon,
+    .stat-card .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(185, 152, 98, 0.16);
+      color: var(--navy);
+      font-size: 1.4rem;
+    }
+
+    .trust-card .icon img,
+    .protect-card .icon img,
+    .stat-card .icon img {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .trust-card h3,
+    .protect-card h3,
+    .score-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--navy);
+    }
+
+    .trust-card p,
+    .protect-card p,
+    .score-card p,
+    .stat-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .protect-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .split-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .stat-card {
+      display: grid;
+      gap: 12px;
+    }
+
+    .stat-card strong {
+      display: block;
+      color: var(--navy);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .score-table th,
+    .score-table td {
+      padding: 16px;
+      border: 1px solid rgba(96, 71, 49, 0.12);
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .score-table th {
+      background: rgba(185, 152, 98, 0.14);
+      color: var(--navy);
+    }
+
+    .score-table tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .protect-list {
+      display: grid;
+      gap: 14px;
+      padding-left: 1rem;
+    }
+
+    .protect-list li {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    .report-panel {
+      padding: 28px;
+    }
+
+    .report-panel h3 {
+      margin: 0 0 16px;
+      color: var(--navy);
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(96, 71, 49, 0.18);
+      padding: 14px 16px;
+      background: white;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .field textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .report-panel button {
+      border: none;
+      background: var(--navy);
+      color: white;
+      border-radius: 16px;
+      padding: 14px 26px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      font-size: 1rem;
+    }
+
+    .report-panel button:hover {
+      transform: translateY(-1px);
+      background: #31291f;
+    }
+
+    .footer {
+      margin-top: 54px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(96, 71, 49, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--muted);
+    }
+
+    .footer a:hover {
+      color: var(--navy);
+    }
+
+    @media (max-width: 960px) {
+      .trust-grid,
+      .protect-grid,
+      .stats-bar,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar,
+      .hero,
+      .trust-grid,
+      .protect-grid,
+      .stats-bar,
+      .report-panel,
+      .footer {
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="/">
+        <span class="back-arrow" aria-hidden="true">←</span>
+        <span class="brand-mark">E</span>
+        <span>Escraze</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="escraze-help.html" class="nav-link">Help & Support</a>
+        <a href="escraze-trust.html" class="nav-link">Trust & Safety</a>
+        <a href="terms-of-service.html" class="nav-link">Terms of Service</a>
+        <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <p style="text-transform: uppercase; letter-spacing: 0.25em; color: var(--accent); font-weight: 700; margin: 0;">Trust & Safety</p>
+      <h1>Your Safety is Our Priority</h1>
+      <p>Escraze protects freelancers and clients with verified escrow, cryptographic proof, and intelligent dispute workflows.</p>
+      <div class="hero-meta">
+        <span>Secure freelance escrow</span>
+        <span>Privacy-first policy</span>
+        <span>Trusted delivery proofs</span>
+      </div>
+    </section>
+
+    <section class="section trust-grid">
+      <div class="trust-card">
+        <div class="icon"><img src="/img/greencheck.png" alt="Cryptographic security icon" /></div>
+        <h3>Cryptographic Security</h3>
+        <p>SHA-256 hashing ensures every deliverable is tamper-proof, traceable, and verified before payment release.</p>
+      </div>
+      <div class="trust-card">
+        <div class="icon"><img src="/img/coin.png" alt="Escrow protection icon" /></div>
+        <h3>Escrow Protection</h3>
+        <p>No fund, no work: escrow holds payment securely until agreed milestones are approved.</p>
+      </div>
+      <div class="trust-card">
+        <div class="icon"><img src="/img/clock.png" alt="Ghost Shield icon" /></div>
+        <h3>Ghost Shield</h3>
+        <p>The 5-day auto-release prevents ghosting and keeps funds moving when the client does not respond.</p>
+      </div>
+    </section>
+
+    <section class="section split-grid">
+      <div>
+        <h2>How We Protect Freelancers</h2>
+        <div class="protect-grid">
+          <div class="protect-card"><div class="icon"><img src="/img/coin.png" alt="Payment locked icon" /></div><h3>Payment locked before work starts</h3><p>Escrow secures funds before the freelancer begins work, removing payment risk.</p></div>
+          <div class="protect-card"><div class="icon"><img src="/img/greencheck.png" alt="SHA-256 proof icon" /></div><h3>SHA-256 proves work was delivered</h3><p>Proof hashes show the exact file state at upload time, supporting accurate validation.</p></div>
+          <div class="protect-card"><div class="icon"><img src="/img/clock.png" alt="Auto-release icon" /></div><h3>Ghost Shield auto-releases funds</h3><p>If a client doesn’t act in time, the system automatically completes the payment cycle.</p></div>
+          <div class="protect-card"><div class="icon"><img src="/img/message.png" alt="AI dispute icon" /></div><h3>AI dispute summarisation free</h3><p>Escraze uses AI to summarize evidence, making dispute review faster and easier.</p></div>
+        </div>
+      </div>
+      <div>
+        <h2>How We Protect Clients</h2>
+        <div class="protect-grid">
+          <div class="protect-card"><div class="icon"><img src="/img/check.png" alt="Watermarked preview icon" /></div><h3>Watermarked preview before release</h3><p>Clients can review secure previews without unlocking the final file.</p></div>
+          <div class="protect-card"><div class="icon"><img src="/img/clock.png" alt="Review window icon" /></div><h3>5-day review window</h3><p>Clients have time to inspect work carefully before funds are released.</p></div>
+          <div class="protect-card"><div class="icon"><img src="/img/star.png" alt="Trust score icon" /></div><h3>Trust Score system</h3><p>Freelancers are flagged by behavior and reliability so clients can make informed decisions.</p></div>
+          <div class="protect-card"><div class="icon"><img src="/img/message.png" alt="Evidence review icon" /></div><h3>Evidence-based dispute review</h3><p>Disputes are resolved with records, proofs, and platform oversight.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Client Trust Score</h2>
+      <table class="score-table">
+        <thead>
+          <tr><th>Status</th><th>Criteria</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Trusted</td><td>Strong payment history, low dispute rate</td><td>Reliable and preferred by freelancers.</td></tr>
+          <tr><td>Caution</td><td>Moderate history or mixed ratings</td><td>Proceed carefully and verify terms.</td></tr>
+          <tr><td>New Client</td><td>First-time or low platform history</td><td>May need additional verification and communication.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>Prohibited Behaviours</h2>
+      <ul class="protect-list">
+        <li>Sharing personal info like phone numbers or Aadhaar in chat.</li>
+        <li>Trying to move deals off-platform, which skips Escraze protections.</li>
+        <li>Raising fake disputes or submitting misleading evidence.</li>
+        <li>Fraudulent payments, identity misrepresentation, or payment manipulation.</li>
+      </ul>
+    </section>
+
+    <section class="report-panel">
+      <h3>Report a Violation</h3>
+      <form id="reportForm">
+        <div class="field"><label for="reportName">Name</label><input id="reportName" name="reportName" type="text" placeholder="Your full name" required /></div>
+        <div class="field"><label for="reportEmail">Email</label><input id="reportEmail" name="reportEmail" type="email" placeholder="you@example.com" required /></div>
+        <div class="field"><label for="violationType">Violation Type</label><select id="violationType" name="violationType" required><option value="">Select type</option><option value="personal-info">Personal info sharing</option><option value="off-platform">Off-platform deal</option><option value="fake-dispute">Fake dispute</option><option value="fraud">Fraud</option><option value="other">Other</option></select></div>
+        <div class="field"><label for="reportDescription">Description</label><textarea id="reportDescription" name="reportDescription" placeholder="Describe the issue in detail" required></textarea></div>
+        <button type="submit">Submit Report</button>
+      </form>
+    </section>
+
+    <section class="section">
+      <h2>Safety Stats</h2>
+      <div class="stats-bar">
+        <div class="stat-card"><div class="icon">0%</div><strong>Platform Fee</strong><p>No hidden fee surprises for eligible projects.</p></div>
+        <div class="stat-card"><div class="icon"><img src="/img/greencheck.png" alt="SHA-256 encryption icon" /></div><strong>SHA-256 Encryption</strong><p>Every submission is protected with cryptographic proof.</p></div>
+        <div class="stat-card"><div class="icon">5-Day</div><strong>Ghost Shield</strong><p>Auto-release funds if the client remains unresponsive.</p></div>
+        <div class="stat-card"><div class="icon"><img src="/img/message.png" alt="AI dispute resolution icon" /></div><strong>AI Dispute Resolution</strong><p>Smart summaries speed up evidence review and outcomes.</p></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>&copy; 2026 Escraze. All rights reserved.</div>
+      <div><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-of-service.html">Terms of Service</a> · <a href="escraze-help.html">Help & Support</a></div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('reportForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('reportName').value.trim();
+      const email = document.getElementById('reportEmail').value.trim();
+      const type = document.getElementById('violationType').value;
+      const description = document.getElementById('reportDescription').value.trim();
+
+      if (!name || !email || !type || !description) {
+        alert('Please complete all fields before submitting.');
+        return;
+      }
+
+      alert('Report submitted. Our safety team will review it shortly.');
+      this.reset();
+    });
+
+    const currentPage = window.location.pathname.split('/').pop();
+    document.querySelectorAll('.nav-links a.nav-link').forEach((link) => {
+      if (link.getAttribute('href') === currentPage || (currentPage === '' && link.getAttribute('href') === '/')) {
+        link.classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>
+
